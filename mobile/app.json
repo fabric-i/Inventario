@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "CalzadoStock",
+    "slug": "calzado-stock",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1E3A8A"
+    },
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.calzadostock.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Necesitamos acceso a la cámara para escanear códigos de barras y reconocer calzados por foto.",
+        "NSPhotoLibraryUsageDescription": "Necesitamos acceso a tus fotos para subir imágenes del catálogo o buscar calzados."
+      }
+    },
+    "android": {
+      "package": "com.calzadostock.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#1E3A8A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "INTERNET"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "./plugins/withCleartextTraffic",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Permite usar la cámara para escanear códigos de barras y tomar fotos de calzados."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permite seleccionar fotos de calzados desde tu galería."
+        }
+      ],
+      "expo-font"
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

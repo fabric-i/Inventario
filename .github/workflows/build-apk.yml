@@ -1,0 +1,63 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'mobile/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: 'URL por defecto del backend (opcional, ej. https://tu-api.onrender.com)'
+        required: false
+        default: ''
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar dependencias de la app móvil
+        working-directory: mobile
+        run: npm ci
+
+      - name: Generar proyecto nativo Android (Expo Prebuild)
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_API_URL: ${{ github.event.inputs.api_url }}
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Compilar APK Release
+        working-directory: mobile/android
+        env:
+          EXPO_PUBLIC_API_URL: ${{ github.event.inputs.api_url }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Subir APK descargable como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CalzadoStock-Android-APK
+          path: mobile/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

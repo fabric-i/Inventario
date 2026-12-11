@@ -1,0 +1,33 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno y secretos
+.env
+.env*.local
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Compilados Backend y datos locales
+backend/dist/
+backend/data/*.sqlite
+backend/uploads/seed-*.png
+backend/uploads/shoe-*
+
+# Expo / React Native / Web
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/android/
+mobile/ios/
+mobile/expo-env.d.ts
+*.tsbuildinfo
+
+# Logs y sistema
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+Thumbs.db
