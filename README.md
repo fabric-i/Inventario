@@ -47,7 +47,7 @@ npm start
 3. En la carpeta raíz del proyecto (`3deMayo`), ejecuta:
    ```powershell
    git init
-   git add .
+   git add . aaaa
    git commit -m "Inicial: app de inventario de calzados (backend + mobile)"
    git branch -M main
    git remote add origin https://github.com/TU-USUARIO/TU-REPOSITORIO.git
